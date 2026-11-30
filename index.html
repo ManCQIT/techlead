@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trang luyện trắc nghiệm DevOps &amp; Middleware cho vị trí Technical Leader: Jenkins, Docker, SonarQube, Apache mod_rewrite, Tomcat, Elasticsearch, Load Balancer, Cluster HA.">
+  <meta name="author" content="Technical Leadership Program">
+  <meta name="color-scheme" content="dark">
+  <title>Trắc nghiệm DevOps &amp; Middleware — Technical Leader</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f8cff'/%3E%3Cpath d='M8 8h7a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H8z' fill='%23fff'/%3E%3Cpath d='M24 8h-2a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h3z' fill='%23c9d9ff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <h1>
+          <svg class="icon-book" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f8cff"/><path d="M8 8h7a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H8z" fill="#fff"/><path d="M24 8h-2a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h3z" fill="#c9d9ff"/></svg>
+          Trắc nghiệm DevOps &amp; Middleware
+        </h1>
+        <p class="sub">Luyện thi Technical Leader · 20 câu ngẫu nhiên mỗi lượt · F5 để đổi đề</p>
+      </div>
+      <div class="header-tools">
+        <button type="button" class="btn btn-ghost" id="btn-back-home">Về trang chủ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ============ HOME ============ -->
+    <section id="screen-home">
+
+      <div class="card hero">
+        <h2>Chuẩn bị cho phỏng vấn Technical Leader</h2>
+        <p>
+          Mỗi lần bạn bấm <strong>Bắt đầu</strong> hoặc tải lại trang (F5), hệ thống sẽ rút ngẫu nhiên
+          <strong>20 câu</strong> từ ngân hàng <strong>120 câu</strong>, trộn lẫn 3 mức độ
+          (cơ bản / nâng cao / chuyên sâu) trên 9 chủ đề. Sau khi trả lời, hệ thống hiển thị
+          <strong>đáp án đúng kèm giải thích chi tiết</strong> để bạn học và ôn tập.
+        </p>
+        <div class="meta-row" id="bank-info"></div>
+      </div>
+
+      <div class="card pad" style="margin-bottom: 18px;">
+        <h3 style="margin: 0 0 14px; font-size: 15px;">Chọn chế độ</h3>
+        <div class="mode-select">
+          <button type="button" class="mode-card active" data-mode="exam">
+            <div class="mc-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 3.6l2.3-.8a1 1 0 0 1 1.3 1V16a2 2 0 0 1-2 2h-1.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 8h7M7.5 11.5h7M7.5 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Làm bài (Exam)
+            </div>
+            <div class="mc-desc">
+              Chọn đáp án cho cả 20 câu. Đáp án và giải thích chỉ hiển thị <strong>sau khi nộp bài</strong>,
+              giống hình thức thi thật. Có bấm giờ 20 phút.
+            </div>
+          </button>
+          <button type="button" class="mode-card" data-mode="study">
+            <div class="mc-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9v16H4.5A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H15v16h4.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              Học từng câu (Study)
+            </div>
+            <div class="mc-desc">
+              Chọn xong là <strong>thấy ngay đáp án đúng và giải thích</strong> kèm tài liệu tham khảo.
+              Dùng để học từng bài, ôn lại kiến thức.
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+        <button type="button" class="btn btn-primary" id="btn-start">
+          <span id="start-label">Bắt đầu làm bài</span>
+        </button>
+        <span style="color: var(--text-faint); font-size: 12.5px;">
+          Phím tắt: <kbd>1</kbd>–<kbd>6</kbd> chọn đáp án · <kbd>←</kbd> <kbd>→</kbd> chuyển câu
+        </span>
+      </div>
+
+      <div class="card pad" style="margin-top: 22px;">
+        <h3 style="margin: 0 0 10px; font-size: 15px;">Chủ đề trong ngân hàng câu hỏi</h3>
+        <ul style="margin: 0; padding-left: 22px; color: var(--text-dim); font-size: 13.5px; line-height: 1.85;">
+          <li><strong>Jenkins</strong> — pipeline, controller/agent, credentials, shared library, JCasC</li>
+          <li><strong>Docker</strong> — Dockerfile, multi-stage, layer cache, volume, security, hiệu năng</li>
+          <li><strong>SonarQube</strong> — quality gate, new code, coverage, metrics, triển khai server</li>
+          <li><strong>Apache mod_rewrite</strong> — RewriteRule/Cond, cờ, redirect, reverse proxy, loop</li>
+          <li><strong>Apache HTTPD</strong> — vhost, MPM, .htaccess, TLS, tuning, access log</li>
+          <li><strong>Tomcat</strong> — connector, thread pool, session, heap, GC tuning, Tomcat Manager</li>
+          <li><strong>Elasticsearch</strong> — mapping, shard/replica, ILM, query DSL, search-vs-DB</li>
+          <li><strong>Load Balancer</strong> — thuật toán, health check, sticky session, timeout, circuit breaker</li>
+          <li><strong>Cluster / HA</strong> — split-brain, consensus, quorum, failover, blue-green, DR</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="card quiz-top">
+        <div class="qt-left">
+          <span class="chip" id="mode-badge">Làm bài</span>
+          <span class="q-counter">Câu <b id="q-position">1 / 20</b></span>
+          <span class="chip">Đã trả lời <b id="answered-count">0/20</b></span>
+          <span class="timer hidden" id="timer">20:00</span>
+        </div>
+        <div class="qt-right">
+          <span style="font-size: 12px; color: var(--text-faint);" id="mode-hint"></span>
+        </div>
+      </div>
+
+      <div id="question-host"></div>
+
+      <div class="card qnav">
+        <div id="qnav-items" style="display: flex; flex-wrap: wrap; gap: 7px;"></div>
+        <div class="qnav-legend">
+          <span><i class="lg-dot cur"></i> Câu hiện tại</span>
+          <span><i class="lg-dot ans"></i> Đã trả lời</span>
+          <span><i class="lg-dot none"></i> Chưa trả lời</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="screen-result" class="hidden">
+      <div class="card result-hero">
+        <div class="score-ring" id="score-ring">
+          <div class="sr-value" id="score-value">0%</div>
+          <div class="sr-label">Điểm</div>
+        </div>
+        <h2 class="result-title" id="result-title">Kết quả</h2>
+        <p class="result-sub" id="result-sub"></p>
+        <div class="result-stats" id="result-stats"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-new-round">Lượt thi mới (20 câu khác)</button>
+          <button type="button" class="btn" id="btn-review">Xem giải thích chi tiết</button>
+          <button type="button" class="btn btn-ghost" id="btn-back-home">Về trang chủ</button>
+        </div>
+      </div>
+
+      <div class="card pad breakdown">
+        <h3>Phân tích theo chủ đề</h3>
+        <div id="breakdown-rows"></div>
+      </div>
+
+      <div class="card pad review">
+        <h3>Đáp án &amp; giải thích chi tiết</h3>
+        <div id="review-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Trang tĩnh · dữ liệu câu hỏi nằm trong <code>assets/js/data.js</code> ·
+      mỗi lần tải lại trang sẽ sinh một bộ 20 câu ngẫu nhiên khác.
+    </div>
+  </footer>
+
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
